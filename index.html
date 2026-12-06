@@ -383,6 +383,91 @@
       header.topbar, .haut-page, .menu-toggle { display: none; }
     }
     .app-body .feat-niveaux { display: inline-block; margin-bottom: 1rem; }
+
+    /* ───────── GUIDES, VIDÉOS, RÉSOLUTION DES PROBLÈMES ───────── */
+    .h-find, .aide-box { background: var(--carte); border: 1px solid var(--trait); border-radius: var(--r-l); padding: 1.3rem; box-shadow: var(--ombre); }
+    .h-find h3, .aide-box h3 { color: var(--nuit); font-size: 1.12rem; font-weight: 800; margin-bottom: .6rem; }
+    .f-row { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .f-row select, .f-row input, .f-row textarea { font: inherit; padding: .75rem .9rem; border: 2px solid var(--trait); border-radius: var(--r-m); background: #fff; color: var(--texte); min-width: 0; }
+    .f-row input, .f-row textarea { flex: 1 1 260px; }
+    .f-row textarea { min-height: 3.2rem; resize: vertical; }
+    .f-row select:focus, .f-row input:focus, .f-row textarea:focus { border-color: var(--bleu); outline: none; box-shadow: 0 0 0 4px var(--bleu-clair); }
+    .f-go { font: inherit; font-weight: 800; padding: .75rem 1.3rem; border: 0; border-radius: var(--r-m); background: var(--or); color: var(--nuit); cursor: pointer; box-shadow: 0 6px 16px rgba(234,179,8,.35); }
+    .f-go:hover { background: var(--or-clair); }
+    .f-mic { font-size: 1.2rem; width: 3rem; border: 2px solid var(--trait); border-radius: var(--r-m); background: #fff; cursor: pointer; }
+    .f-mic.rec { background: #fee2e2; border-color: var(--rouge); }
+    .aide-sugs { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .8rem; align-items: center; }
+    .aide-sugs small { color: var(--doux); font-weight: 700; }
+    .aide-sug { font: inherit; font-size: .84rem; padding: .3rem .75rem; border-radius: 999px; border: 1px solid var(--trait); background: #f1f5f9; cursor: pointer; }
+    .aide-sug:hover { background: var(--bleu-clair); border-color: var(--bleu); }
+    #guideFinderRes, #aideRes, #vidOut { margin-top: 1rem; }
+    .a-count { font-weight: 700; color: var(--doux); margin: .2rem 0 .7rem; }
+    .a-card { border: 1px solid var(--trait); border-left: 5px solid var(--bleu); border-radius: var(--r-m); padding: 1rem 1.1rem; margin-bottom: .9rem; background: #fff; }
+    .a-top { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: .35rem; }
+    .a-tag { font-size: .72rem; font-weight: 800; padding: .15rem .6rem; border-radius: 999px; color: #fff; background: var(--nuit); text-transform: uppercase; letter-spacing: .03em; }
+    .a-tag.a-forage { background: #0e7490; } .a-tag.a-sante { background: #be123c; } .a-tag.a-commerce { background: #b45309; } .a-tag.a-general { background: #475569; } .a-tag.a-scolaire { background: var(--vert); }
+    .a-src { font-size: .8rem; color: var(--doux); }
+    .a-card h4 { font-size: 1.08rem; color: var(--nuit); line-height: 1.3; }
+    .a-steps { margin: .6rem 0 .2rem 1.2rem; display: grid; gap: .3rem; }
+    .a-note { background: #fefce8; border-left: 4px solid var(--or); border-radius: 6px; padding: .5rem .75rem; margin: .6rem 0; font-size: .92rem; }
+    .a-det summary { cursor: pointer; font-weight: 700; color: var(--bleu); margin: .4rem 0; }
+    .a-acts { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .7rem; }
+    .a-acts.a-sub { margin-top: .5rem; padding-top: .6rem; border-top: 1px dashed var(--trait); }
+    .a-btn { font: inherit; font-size: .88rem; font-weight: 700; display: inline-flex; align-items: center; gap: .35rem; padding: .5rem .85rem; border-radius: 10px; border: 1px solid var(--trait); background: #f8fafc; color: var(--nuit); cursor: pointer; text-decoration: none; }
+    .a-btn:hover { background: var(--bleu-clair); border-color: var(--bleu); }
+    .a-btn.a-main { background: var(--nuit); color: #fff; border-color: var(--nuit); }
+    .a-btn.a-main:hover { background: var(--bleu); }
+    .a-btn.a-wa { background: #16a34a; color: #fff; border-color: #16a34a; }
+    .a-btn.a-del:hover { background: #fee2e2; border-color: var(--rouge); }
+    .a-soon { font-size: .85rem; color: var(--doux); font-style: italic; }
+    .a-help, .a-none { background: #f1f5f9; border-radius: var(--r-m); padding: .9rem 1rem; margin-top: .6rem; }
+    .a-none p { margin-top: .3rem; color: var(--doux); }
+    .a-empty { color: var(--doux); font-style: italic; }
+    .h-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.1rem; margin-top: 1.4rem; }
+    .h-card { background: var(--guide); color: #fff; border-radius: var(--r-l); padding: 1.3rem; display: flex; flex-direction: column; gap: .9rem; box-shadow: var(--ombre); }
+    .h-head { display: flex; gap: .8rem; align-items: center; }
+    .h-ico { font-size: 2rem; background: rgba(255,255,255,.12); border-radius: 14px; width: 3.4rem; height: 3.4rem; display: grid; place-items: center; flex: none; }
+    .h-head h3 { font-size: 1.2rem; font-weight: 800; }
+    .h-head p { color: #b8dccb; font-size: .88rem; }
+    .h-soon { color: var(--or-clair) !important; font-weight: 700; }
+    .h-txt { color: #d3eadf; font-size: .92rem; }
+    .h-act { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .btn-dl, .btn-view { font-weight: 800; font-size: .92rem; padding: .65rem 1rem; border-radius: 12px; text-decoration: none; }
+    .btn-dl { background: var(--or); color: var(--nuit); } .btn-dl:hover { background: var(--or-clair); }
+    .btn-view { background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.35); } .btn-view:hover { background: rgba(255,255,255,.22); }
+    .h-parts { background: rgba(255,255,255,.08); border-radius: 12px; padding: .65rem .85rem; }
+    .h-parts summary { cursor: pointer; font-weight: 700; font-size: .92rem; color: var(--or-clair); }
+    .h-parts ul { list-style: none; margin-top: .6rem; display: grid; gap: .4rem; }
+    .h-parts li { display: flex; justify-content: space-between; gap: .6rem; align-items: center; font-size: .88rem; color: #e2f2ea; border-top: 1px solid rgba(255,255,255,.12); padding-top: .4rem; }
+    .h-parts b { color: var(--or-clair); } .h-parts small { color: #a7cdbb; }
+    .h-lnk { display: flex; gap: .3rem; flex: none; }
+    .h-lnk a { text-decoration: none; background: rgba(255,255,255,.14); border-radius: 8px; padding: .25rem .55rem; color: #fff; } .h-lnk a:hover { background: var(--or); color: var(--nuit); }
+    .h-ask { margin-top: auto; font: inherit; font-weight: 700; padding: .6rem .9rem; border-radius: 12px; border: 1px dashed rgba(255,255,255,.5); background: transparent; color: #fff; cursor: pointer; }
+    .h-ask:hover { background: rgba(255,255,255,.14); }
+    .v-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .2rem 0 .8rem; }
+    .v-chip { font: inherit; font-size: .86rem; font-weight: 700; padding: .4rem .8rem; border-radius: 999px; border: 2px solid var(--trait); background: #fff; cursor: pointer; }
+    .v-chip.on { background: var(--nuit); color: #fff; border-color: var(--nuit); }
+    .v-h { color: var(--nuit); margin: .4rem 0 .6rem; }
+    .v-card { margin-bottom: .8rem; }
+    .v-thumb { position: relative; aspect-ratio: 16/9; border-radius: var(--r-m); overflow: hidden; background: #0f172a; }
+    .v-thumb img, .v-thumb iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
+    .v-play { position: absolute; inset: 0; width: 100%; border: 0; background: rgba(10,36,88,.25); cursor: pointer; }
+    .v-play::after { content: "▶"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; background: #dc2626; color: #fff; display: grid; place-items: center; font-size: 1.5rem; padding-left: 5px; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+    .v-leg { position: absolute; left: 0; right: 0; bottom: 0; padding: .6rem .9rem; background: linear-gradient(transparent, rgba(0,0,0,.8)); color: #fff; display: flex; flex-direction: column; font-size: .85rem; pointer-events: none; }
+    .v-chaps { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin-top: .6rem; }
+    .v-chap { font: inherit; font-size: .8rem; padding: .3rem .6rem; border-radius: 8px; border: 1px solid var(--trait); background: #f8fafc; cursor: pointer; }
+    #aide .aide-box { border-top: 6px solid var(--or); }
+    .aide-lead { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .7rem; margin-bottom: 1.1rem; }
+    .aide-lead div { background: var(--bleu-clair); border-radius: var(--r-m); padding: .7rem .9rem; font-size: .92rem; }
+    .aide-lead b { display: block; color: var(--nuit); }
+    .aide-saved { margin-top: 1.4rem; background: #f8fafc; border: 1px solid var(--trait); border-radius: var(--r-l); padding: 1.1rem; }
+    .s-item { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem; align-items: center; padding: .6rem 0; border-top: 1px solid var(--trait); }
+    .s-txt small { display: block; color: var(--doux); }
+    .aide-fab { position: fixed; left: 1rem; bottom: 1rem; z-index: 900; background: var(--or); color: var(--nuit); font-weight: 800; text-decoration: none; padding: .75rem 1.1rem; border-radius: 999px; box-shadow: 0 10px 28px rgba(10,36,88,.35); }
+    .aide-fab:hover { background: var(--or-clair); }
+    #aideToast { position: fixed; left: 50%; bottom: 5rem; transform: translate(-50%, 20px); max-width: min(92vw, 520px); background: var(--nuit); color: #fff; padding: .8rem 1.1rem; border-radius: 14px; opacity: 0; pointer-events: none; transition: .25s; z-index: 2000; font-size: .92rem; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+    #aideToast.show { opacity: 1; transform: translate(-50%, 0); }
+    @media print { .aide-fab, #aideToast { display: none; } }
   </style>
 </head>
 <body>
@@ -401,10 +486,11 @@
         <a href="#accueil"><span class="ico" aria-hidden="true">🏠</span>Accueil</a>
         <a href="#fonctionnalites"><span class="ico" aria-hidden="true">✨</span>Fonctionnalités</a>
         <a href="#guide-installation" onclick="openInstallGuide()"><span class="ico" aria-hidden="true">📘</span>Installer</a>
-        <a href="#guide"><span class="ico" aria-hidden="true">📕</span>Guide</a>
+        <a href="#guide"><span class="ico" aria-hidden="true">📕</span>Guides</a>
         <a href="#gamme"><span class="ico" aria-hidden="true">🧩</span>Applications</a>
         <a href="#demos"><span class="ico" aria-hidden="true">⬇️</span>Démos</a>
         <a href="#videos"><span class="ico" aria-hidden="true">▶️</span>Vidéos</a>
+        <a href="#aide"><span class="ico" aria-hidden="true">🛠</span>Aide</a>
         <a href="#pourquoi-ssl"><span class="ico" aria-hidden="true">⭐</span>Pourquoi SSL ?</a>
         <a href="#contact" class="cta-nav"><span class="ico" aria-hidden="true">📞</span>Contact</a>
       </nav>
@@ -435,7 +521,8 @@
 
         <div class="hero-buttons">
           <a href="#demos" class="btn btn-big btn-primary">⬇ Télécharger une application</a>
-          <a href="Guide_utilisateur_SSL.pdf" class="btn btn-big btn-guide" download>📕 Télécharger le guide (PDF)</a>
+          <a href="#guide" class="btn btn-big btn-guide">📕 Guides d'utilisation (PDF)</a>
+          <a href="#aide" class="btn btn-big btn-outline">🛠 Résoudre un problème</a>
           <a href="#guide-installation" class="btn btn-big btn-outline" onclick="openInstallGuide()">📘 Comment installer ?</a>
         </div>
       </div>
@@ -699,43 +786,33 @@
       </div>
     </section>
 
-    <!-- GUIDE D'UTILISATION (PDF) -->
-    <section id="guide" class="bloc" aria-label="Guide d'utilisation">
-      <div class="guide-section">
-        <a class="guide-cover" href="Guide_utilisateur_SSL.pdf" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir le guide d'utilisation en PDF">
-          <img src="images/guide-couverture.jpg" alt="Couverture du guide d'utilisation SSL" width="499" height="718" loading="lazy" />
-        </a>
+    <!-- GUIDES D'UTILISATION (PDF) : tout le guide ou une partie, recherche par problème -->
+    <section id="guide" class="bloc" aria-label="Guides d'utilisation">
+      <div class="section-header">
+        <h2>📕 Guides d'utilisation</h2>
+        <p>Téléchargez le guide complet ou seulement la partie dont vous avez besoin. Vous ne savez pas où chercher ? Décrivez votre problème : on vous indique la bonne page.</p>
+      </div>
 
-        <div class="guide-body">
-          <h2>Guide d'utilisation de l'application scolaire</h2>
-          <p>
-            Un manuel pas à pas, avec captures d'écran et exemples chiffrés, pour prendre en main l'application : de l'ouverture de la porte dorée jusqu'à l'examen blanc.
-          </p>
-          <ul class="guide-facts">
-            <li>📄 64 pages</li>
-            <li>🗓 Mise à jour du 4 décembre 2026</li>
-            <li>🎓 Année scolaire 2026-2027</li>
-            <li>💾 PDF, environ 7,3 Mo</li>
-          </ul>
-          <div class="guide-actions">
-            <a class="btn btn-big btn-primary" href="Guide_utilisateur_SSL.pdf" download>📕 Télécharger le guide (PDF)</a>
-            <a class="btn btn-big btn-outline" href="Guide_utilisateur_SSL.pdf" target="_blank" rel="noopener noreferrer">👁 Lire en ligne</a>
-          </div>
+      <div class="h-find">
+        <h3>🔎 Où trouver la réponse dans les guides ?</h3>
+        <form id="guideFinderForm" class="f-row" autocomplete="off">
+          <select id="gfApp" aria-label="Application concernée">
+            <option value="all">Toutes les applications</option>
+            <option value="scolaire">🎓 Scolaire</option>
+            <option value="forage">💧 Forage</option>
+            <option value="sante">🏥 Santé</option>
+            <option value="commerce">🛒 Commerce</option>
+          </select>
+          <input id="gfQ" type="search" placeholder="Ex : imprimer les bulletins, clôturer le mois, importer des clients…" aria-label="Votre problème" />
+          <button class="f-go" type="submit">Chercher</button>
+        </form>
+        <div id="guideFinderRes" aria-live="polite"></div>
+      </div>
 
-          <div class="guide-contenu">
-            <h3>Ce que vous trouverez dans le guide</h3>
-            <ul class="guide-chap">
-              <li><b>Ch. 1 à 3</b><span>Bien démarrer et paramètres de l'école</span></li>
-              <li><b>Ch. 4 et 5</b><span>Base élèves et enseignants</span></li>
-              <li><b>Ch. 6 à 9</b><span>Notes, bulletins, statistiques et passage</span></li>
-              <li><b>Ch. 10 à 12</b><span>PAAME2, test de positionnement, essais</span></li>
-              <li><b>Ch. 13 et 14</b><span>Gestion financière et absences</span></li>
-              <li><b>Ch. 15 et 16</b><span>Outils administratifs et transfert téléphone ⇄ PC</span></li>
-              <li><b>Ch. 17 à 19</b><span>Préscolaire, Moyen Secondaire et dépôt commun</span></li>
-              <li><b>Ch. 20 à 22</b><span>Sauvegarde, problèmes fréquents et aide-mémoire</span></li>
-            </ul>
-          </div>
-        </div>
+      <div id="guideCards" class="h-cards">
+        <noscript>
+          <p><a href="Guide_utilisateur_SSL.pdf" download>📕 Guide de l'application scolaire (PDF)</a> · <a href="Guide_utilisateur_Forage.pdf" download>📕 Guide de l'application forage (PDF)</a></p>
+        </noscript>
       </div>
     </section>
 
@@ -1036,7 +1113,7 @@
             <span class="nom-app">Application forage</span>
             <div class="link-actions">
               <a class="btn-exe" href="https://github.com/SAMBASY-LOGICIELS/SSL-MISES-A-JOUR-APPL-SCOLAIRE/releases/download/v4.4/APPLICATION.FORAGE.exe" target="_blank" rel="noopener noreferrer">💻 Exe (PC)</a>
-              <a class="btn-apk" href="https://github.com/SAMBASY-LOGICIELS/SSL-MISES-A-JOUR-APPL-SCOLAIRE/releases/download/v4.4/FORAGE.apk" target="_blank" rel="noopener noreferrer">📱 Apk (Android)</a>
+              <a class="btn-apk" href="https://github.com/SAMBASY-LOGICIELS/SSL-MISES-A-JOUR-APPL-SCOLAIRE/releases/download/v4.4/FORAGE.apk" target="_blank" rel="noopener noreferrer">📱 Apk (Android)</a><a class="btn-pdf" href="Guide_utilisateur_Forage.pdf" download>📕 Guide</a>
             </div>
           </div>
 
@@ -1058,20 +1135,67 @@
 
         <div class="media-panel" id="videos">
           <h3>Vidéos YouTube</h3>
-          <p class="note">Tutoriels et démonstrations vidéo.</p>
+          <p class="note">Choisissez votre application, ou dites ce que vous voulez apprendre : on vous propose la bonne vidéo.</p>
+          <div id="vidChips" class="v-chips"></div>
+          <form id="vidFinderForm" class="f-row" autocomplete="off">
+            <input id="vidQ" type="search" placeholder="Ex : comment faire une facture ?" aria-label="Que voulez-vous apprendre ?" />
+            <button class="f-go" type="submit">Trouver</button>
+          </form>
+          <div id="vidOut" aria-live="polite">
+            <a class="video-feature" href="https://youtu.be/dmZfVTgOIII?si=nuHl4gg4GmzaH5Fi" target="_blank" rel="noopener noreferrer">Gestion scolaire (SSL) — Voir sur YouTube</a>
+          </div>
+        </div>
 
-          <a class="video-feature" href="https://youtu.be/dmZfVTgOIII?si=nuHl4gg4GmzaH5Fi" target="_blank" rel="noopener noreferrer" aria-label="Voir la vidéo de l'application scolaire sur YouTube">
-            <img src="https://img.youtube.com/vi/dmZfVTgOIII/hqdefault.jpg" alt="" loading="lazy" onerror="this.style.display='none'" />
-            <span class="video-play" aria-hidden="true"></span>
-            <span class="video-legende"><strong>Gestion scolaire (SSL)</strong><span>Voir sur YouTube</span></span>
-          </a>
+      </div>
+    </section>
 
-          <!-- Quand une vidéo sera publiée, remplacez le badge « Bientôt disponible » par :
-               <a href="LIEN_YOUTUBE" target="_blank" rel="noopener noreferrer">Voir sur YouTube</a> (dans un div class="link-item yt") -->
-          <div class="link-item yt"><span class="nom-app">Gestion sanitaire (SSL)</span><span class="soon">Bientôt disponible</span></div>
-          <div class="link-item yt"><span class="nom-app">Gestion de forage (SSL)</span><span class="soon">Bientôt disponible</span></div>
-          <div class="link-item yt"><span class="nom-app">Gestion commerciale (SSL)</span><span class="soon">Bientôt disponible</span></div>
-          <div class="link-item yt"><span class="nom-app">Gestion associative (SSL)</span><span class="soon">Bientôt disponible</span></div>
+    <!-- RÉSOLUTION DES PROBLÈMES -->
+    <section id="aide" class="bloc" aria-label="Résolution des problèmes">
+      <div class="section-header">
+        <h2>🛠 Résolution des problèmes</h2>
+        <p>Posez votre question avec vos mots. La solution est cherchée dans les guides de nos applications et vous est présentée pas à pas, avec une <strong>fiche PDF</strong> à télécharger, à enregistrer sur votre appareil ou à partager.</p>
+      </div>
+      <div class="aide-box">
+        <div class="aide-lead">
+          <div><b>1. Décrivez</b>Écrivez ou dictez votre problème.</div>
+          <div><b>2. Lisez</b>La solution pas à pas et la page du guide.</div>
+          <div><b>3. Gardez</b>PDF téléchargeable, enregistré ou partagé.</div>
+        </div>
+        <form id="aideForm" autocomplete="off">
+          <div class="f-row">
+            <select id="aideApp" aria-label="Application concernée">
+              <option value="all">Toutes les applications</option>
+              <option value="scolaire">🎓 Scolaire</option>
+              <option value="forage">💧 Forage</option>
+              <option value="sante">🏥 Santé</option>
+              <option value="commerce">🛒 Commerce</option>
+            </select>
+            <textarea id="aideQ" rows="2" placeholder="Ex : mon bulletin affiche #N/A — ou : le code d'activation est refusé" aria-label="Votre problème"></textarea>
+            <button type="button" id="aideMic" class="f-mic" aria-label="Dicter ma question" title="Dicter ma question">🎤</button>
+            <button class="f-go" type="submit">Trouver la solution</button>
+          </div>
+          <div class="aide-sugs">
+            <small>Questions fréquentes :</small>
+            <button type="button" class="aide-sug" data-q="mon bulletin affiche #N/A" data-app="scolaire">Bulletin #N/A</button>
+            <button type="button" class="aide-sug" data-q="importer une liste d'élèves depuis Excel" data-app="scolaire">Importer des élèves</button>
+            <button type="button" class="aide-sug" data-q="clôturer le mois" data-app="forage">Clôturer le mois (forage)</button>
+            <button type="button" class="aide-sug" data-q="la facture affiche le même total" data-app="forage">Facture : même total</button>
+            <button type="button" class="aide-sug" data-q="code d'activation refusé" data-app="all">Code d'activation refusé</button>
+            <button type="button" class="aide-sug" data-q="mes données ont disparu" data-app="all">Données disparues</button>
+            <button type="button" class="aide-sug" data-q="imprimer en PDF ne marche pas" data-app="all">PDF / impression</button>
+          </div>
+        </form>
+        <div id="aideRes" aria-live="polite"></div>
+      </div>
+
+      <div class="aide-saved">
+        <h3>💾 Mes solutions enregistrées</h3>
+        <p class="note" style="color:var(--doux);font-size:.9rem;margin-bottom:.6rem">Elles restent sur cet appareil, même sans Internet. Pour les passer à un autre téléphone ou ordinateur : exportez, envoyez le fichier (WhatsApp, e-mail, clé USB), puis importez-le.</p>
+        <div id="aideSaved"></div>
+        <div class="a-acts">
+          <button type="button" class="a-btn" id="aideExport">⬆ Exporter mes solutions</button>
+          <button type="button" class="a-btn" id="aideImportBtn">⬇ Importer des solutions</button>
+          <input type="file" id="aideImport" accept=".json,application/json" hidden />
         </div>
       </div>
     </section>
@@ -1111,7 +1235,8 @@
 
       <nav class="footer-liens" aria-label="Liens rapides">
         <h3>Liens rapides</h3>
-        <a href="Guide_utilisateur_SSL.pdf" download>📕 Guide d'utilisation (PDF)</a>
+        <a href="#guide">📕 Guides d'utilisation (PDF)</a>
+        <a href="#aide">🛠 Résolution des problèmes</a>
         <a href="https://youtu.be/dmZfVTgOIII?si=nuHl4gg4GmzaH5Fi" target="_blank" rel="noopener noreferrer">▶ Vidéo YouTube de l'application scolaire</a>
         <a href="#demos">⬇️ Télécharger les applications</a>
       </nav>
@@ -1121,6 +1246,7 @@
     </div>
   </footer>
 
+  <a href="#aide" class="aide-fab" aria-label="Besoin d'aide ? Résolution des problèmes">🛠 Besoin d'aide ?</a>
   <button type="button" class="haut-page" id="hautPage" aria-label="Retour en haut de la page">↑</button>
 
   <script>
@@ -1178,7 +1304,7 @@
     /* Rubrique active dans le menu + bouton « retour en haut » */
     (function () {
       var liens = Array.prototype.slice.call(document.querySelectorAll("nav.menu a[href^='#']"));
-      var cibles = ["accueil", "fonctionnalites", "guide-installation", "guide", "gamme", "demos", "pourquoi-ssl", "contact"]
+      var cibles = ["accueil", "fonctionnalites", "guide-installation", "guide", "gamme", "demos", "aide", "pourquoi-ssl", "contact"]
         .map(function (id) { return document.getElementById(id); })
         .filter(Boolean);
       var haut = document.getElementById("hautPage");
@@ -1212,5 +1338,7 @@
       if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('show');
     });
   </script>
+  <script src="assets/kb.js"></script>
+  <script src="assets/aide.js"></script>
 </body>
 </html>
