@@ -379,6 +379,46 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
+
+    /* ───────── CHOIX APPLICATION → PARTIE → PDF ───────── */
+    .g-wrap { display: grid; gap: 1.4rem; }
+    .g-step { background: var(--carte); border: 1px solid var(--trait); border-radius: var(--r-l); padding: 1.3rem; box-shadow: var(--ombre); }
+    .g-step > h3 { color: var(--nuit); font-size: 1.12rem; font-weight: 800; margin-bottom: .9rem; display: flex; gap: .6rem; align-items: center; }
+    .g-n { flex: none; display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--bleu); color: #fff; font-weight: 800; font-size: .9rem; }
+    .g-apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .8rem; }
+    .g-app { font: inherit; text-align: left; display: grid; gap: .15rem; padding: .9rem 1rem; border: 2px solid var(--trait); border-radius: var(--r-m); background: #fff; cursor: pointer; color: var(--texte); }
+    .g-app:hover { border-color: var(--bleu); background: var(--bleu-clair); }
+    .g-app.on { border-color: var(--vert); background: #ecfdf5; box-shadow: 0 0 0 3px rgba(21,128,61,.18); }
+    .g-ai { font-size: 1.7rem; } .g-app b { color: var(--nuit); } .g-app small { color: var(--doux); font-size: .8rem; line-height: 1.25; }
+    .g-lvl { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: .9rem; font-weight: 700; color: var(--nuit); }
+    .g-lv-btn { font: inherit; font-weight: 700; padding: .45rem .95rem; border-radius: 999px; border: 2px solid var(--trait); background: #fff; cursor: pointer; }
+    .g-lv-btn.on { background: var(--nuit); color: #fff; border-color: var(--nuit); }
+    .g-whole { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; justify-content: space-between; background: var(--nuit); color: #fff; border-radius: var(--r-m); padding: .9rem 1.1rem; margin-bottom: 1rem; }
+    .g-whole small { color: #cbd5e1; } .g-whole .a-btn { background: var(--or); color: var(--nuit); border-color: var(--or); }
+    .g-info { background: #eff6ff; border-left: 4px solid var(--bleu); border-radius: 6px; padding: .55rem .8rem; margin-bottom: .9rem; font-size: .92rem; }
+    .g-parts { display: grid; gap: .7rem; }
+    .g-part { border: 1px solid var(--trait); border-radius: var(--r-m); padding: .8rem 1rem; display: grid; gap: .6rem; background: #fff; }
+    .g-pt { display: flex; gap: .7rem; align-items: center; } .g-pt small { color: var(--doux); }
+    .g-part .a-acts { margin-top: 0; }
+    .g-extra { margin-top: 1rem; } .g-extra summary { cursor: pointer; font-weight: 700; color: var(--bleu); margin-bottom: .6rem; }
+    .g-read:empty { display: none; } .g-read .a-card { margin: .4rem 0 0; }
+    /* réponses détaillées */
+    .g-lead { background: #f0fdf4; border-left: 4px solid var(--vert); border-radius: 6px; padding: .6rem .8rem; margin: .5rem 0 .8rem; font-size: .93rem; }
+    .g-steps { margin: .5rem 0 .8rem 1.3rem; display: grid; gap: .45rem; }
+    .g-steps li::marker { font-weight: 800; color: var(--bleu); }
+    .g-h { margin: .9rem 0 .3rem; color: var(--bleu); font-size: .98rem; }
+    .g-ans p { margin: .35rem 0; }
+    .g-fig { font-size: .86rem; color: var(--doux); background: #f8fafc; border: 1px dashed var(--trait); border-radius: 8px; padding: .35rem .6rem; margin: .45rem 0; }
+    .g-box { border-left: 4px solid; border-radius: 6px; padding: .55rem .8rem; margin: .6rem 0; font-size: .93rem; }
+    .g-box.gb-e { background: #eff6ff; border-color: var(--bleu); } .g-box.gb-n { background: #f1f5f9; border-color: #64748b; }
+    .g-box.gb-w { background: #fffbeb; border-color: var(--or); } .g-box.gb-t { background: #ecfdf5; border-color: var(--vert); }
+    .g-tw { overflow-x: auto; margin: .5rem 0; } .g-t { border-collapse: collapse; font-size: .86rem; min-width: 60%; }
+    .g-t th, .g-t td { border: 1px solid var(--trait); padding: .3rem .55rem; text-align: left; } .g-t th { background: #f1f5f9; }
+    .g-chips { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin: .2rem 0 .8rem; font-weight: 700; color: var(--doux); }
+    .g-chips .on { background: var(--nuit); color: #fff; border-color: var(--nuit); }
+    .g-more { margin-top: .4rem; display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+    .g-saved { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; align-items: center; border: 1px solid var(--trait); border-radius: var(--r-m); padding: .55rem .8rem; margin-bottom: .5rem; background: #fff; }
+    @media print { .g-acts, .g-chips, .g-more { display: none; } }
     @media print {
       header.topbar, .haut-page, .menu-toggle { display: none; }
     }
@@ -548,7 +588,7 @@
           <div class="feat-icon">🎓</div>
           <h3>Gestion Scolaire</h3>
           <ul class="chips"><li>Bulletins de notes</li><li>Reçus et mensualités</li><li>Registres d'appel</li><li>Cartes scolaires</li><li>Statistiques</li></ul>
-          <div class="feat-actions"><a class="btn-dl-exe" href="https://github.com/SAMBASY-LOGICIELS/SSL-MISES-A-JOUR-APPL-SCOLAIRE/releases/download/v4.4/APPLICATION.SCOLAIRE.exe" target="_blank" rel="noopener noreferrer">💻 Windows</a><a class="btn-dl-apk" href="https://github.com/SAMBASY-LOGICIELS/SSL-MISES-A-JOUR-APPL-SCOLAIRE/releases/download/v4.4/APPLICATION.SCOLAIRE.apk" target="_blank" rel="noopener noreferrer">📱 Android</a><a class="btn-dl-pdf" href="Guide_utilisateur_SSL.pdf" download>📕 Guide (PDF)</a></div>
+          <div class="feat-actions"><a class="btn-dl-exe" href="https://github.com/SAMBASY-LOGICIELS/SSL-MISES-A-JOUR-APPL-SCOLAIRE/releases/download/v4.4/APPLICATION.SCOLAIRE.exe" target="_blank" rel="noopener noreferrer">💻 Windows</a><a class="btn-dl-apk" href="https://github.com/SAMBASY-LOGICIELS/SSL-MISES-A-JOUR-APPL-SCOLAIRE/releases/download/v4.4/APPLICATION.SCOLAIRE.apk" target="_blank" rel="noopener noreferrer">📱 Android</a><a class="btn-dl-pdf" href="guides/Guide_utilisateur_Scolaire.pdf" download>📕 Guide (PDF)</a></div>
           <a class="feat-more" href="#app-scolaire">Voir l'aperçu de l'application →</a>
         </article>
         <article class="feat-card c-rouge">
@@ -786,32 +826,15 @@
       </div>
     </section>
 
-    <!-- GUIDES D'UTILISATION (PDF) : tout le guide ou une partie, recherche par problème -->
+    <!-- GUIDES D'UTILISATION (PDF) : application → partie → PDF, ou guide complet -->
     <section id="guide" class="bloc" aria-label="Guides d'utilisation">
       <div class="section-header">
         <h2>📕 Guides d'utilisation</h2>
-        <p>Téléchargez le guide complet ou seulement la partie dont vous avez besoin. Vous ne savez pas où chercher ? Décrivez votre problème : on vous indique la bonne page.</p>
+        <p>Choisissez votre application, puis téléchargez <strong>tout le guide</strong> ou seulement <strong>la partie</strong> dont vous avez besoin. Vous pouvez aussi lire la partie directement ici, ou poser une question à l'assistant plus bas.</p>
       </div>
-
-      <div class="h-find">
-        <h3>🔎 Où trouver la réponse dans les guides ?</h3>
-        <form id="guideFinderForm" class="f-row" autocomplete="off">
-          <select id="gfApp" aria-label="Application concernée">
-            <option value="all">Toutes les applications</option>
-            <option value="scolaire">🎓 Scolaire</option>
-            <option value="forage">💧 Forage</option>
-            <option value="sante">🏥 Santé</option>
-            <option value="commerce">🛒 Commerce</option>
-          </select>
-          <input id="gfQ" type="search" placeholder="Ex : imprimer les bulletins, clôturer le mois, importer des clients…" aria-label="Votre problème" />
-          <button class="f-go" type="submit">Chercher</button>
-        </form>
-        <div id="guideFinderRes" aria-live="polite"></div>
-      </div>
-
-      <div id="guideCards" class="h-cards">
+      <div id="guideCards" class="g-wrap">
         <noscript>
-          <p><a href="Guide_utilisateur_SSL.pdf" download>📕 Guide de l'application scolaire (PDF)</a> · <a href="Guide_utilisateur_Forage.pdf" download>📕 Guide de l'application forage (PDF)</a></p>
+          <p><a href="guides/Guide_utilisateur_Scolaire.pdf" download>📕 Scolaire</a> · <a href="guides/Guide_utilisateur_SanteGest_Pro.pdf" download>📕 Santé</a> · <a href="guides/Guide_utilisateur_CommercePro.pdf" download>📕 Commerce Pro</a> · <a href="guides/Guide_utilisateur_Forage.pdf" download>📕 Forage</a> · <a href="guides/Guide_utilisateur_Association.pdf" download>📕 Association</a></p>
         </noscript>
       </div>
     </section>
@@ -901,7 +924,7 @@
               <a class="btn-dl-apk" href="https://github.com/SAMBASY-LOGICIELS/SSL-MISES-A-JOUR-APPL-SCOLAIRE/releases/download/v4.4/APPLICATION.SCOLAIRE.apk" target="_blank" rel="noopener noreferrer">📱 Android (.apk)</a>
             </div>
             <div class="liens-droite">
-              <a class="pdf-link" href="Guide_utilisateur_SSL.pdf" download>📕 Guide d'utilisation (PDF)</a>
+              <a class="pdf-link" href="guides/Guide_utilisateur_Scolaire.pdf" download>📕 Guide d'utilisation (PDF)</a>
               <a class="yt-link" href="https://youtu.be/dmZfVTgOIII?si=nuHl4gg4GmzaH5Fi" target="_blank" rel="noopener noreferrer">▶ Vidéo YouTube</a>
             </div>
           </div>
@@ -1097,7 +1120,7 @@
             <span class="nom-app">Application scolaire</span>
             <div class="link-actions">
               <a class="btn-exe" href="https://github.com/SAMBASY-LOGICIELS/SSL-MISES-A-JOUR-APPL-SCOLAIRE/releases/download/v4.4/APPLICATION.SCOLAIRE.exe" target="_blank" rel="noopener noreferrer">💻 Exe (PC)</a>
-              <a class="btn-apk" href="https://github.com/SAMBASY-LOGICIELS/SSL-MISES-A-JOUR-APPL-SCOLAIRE/releases/download/v4.4/APPLICATION.SCOLAIRE.apk" target="_blank" rel="noopener noreferrer">📱 Apk (Android)</a><a class="btn-pdf" href="Guide_utilisateur_SSL.pdf" download>📕 Guide PDF</a>
+              <a class="btn-apk" href="https://github.com/SAMBASY-LOGICIELS/SSL-MISES-A-JOUR-APPL-SCOLAIRE/releases/download/v4.4/APPLICATION.SCOLAIRE.apk" target="_blank" rel="noopener noreferrer">📱 Apk (Android)</a><a class="btn-pdf" href="guides/Guide_utilisateur_Scolaire.pdf" download>📕 Guide PDF</a>
             </div>
           </div>
 
@@ -1113,7 +1136,7 @@
             <span class="nom-app">Application forage</span>
             <div class="link-actions">
               <a class="btn-exe" href="https://github.com/SAMBASY-LOGICIELS/SSL-MISES-A-JOUR-APPL-SCOLAIRE/releases/download/v4.4/APPLICATION.FORAGE.exe" target="_blank" rel="noopener noreferrer">💻 Exe (PC)</a>
-              <a class="btn-apk" href="https://github.com/SAMBASY-LOGICIELS/SSL-MISES-A-JOUR-APPL-SCOLAIRE/releases/download/v4.4/FORAGE.apk" target="_blank" rel="noopener noreferrer">📱 Apk (Android)</a><a class="btn-pdf" href="Guide_utilisateur_Forage.pdf" download>📕 Guide</a>
+              <a class="btn-apk" href="https://github.com/SAMBASY-LOGICIELS/SSL-MISES-A-JOUR-APPL-SCOLAIRE/releases/download/v4.4/FORAGE.apk" target="_blank" rel="noopener noreferrer">📱 Apk (Android)</a><a class="btn-pdf" href="guides/Guide_utilisateur_Forage.pdf" download>📕 Guide</a>
             </div>
           </div>
 
@@ -1128,19 +1151,14 @@
           <div class="link-item">
             <span class="nom-app">Application associative</span>
             <div class="link-actions">
-              <a class="btn-exe" href="#contact">Nous contacter</a>
+              <a class="btn-exe" href="#contact">Nous contacter</a><a class="btn-pdf" href="guides/Guide_utilisateur_Association.pdf" download>📕 Guide (PDF)</a>
             </div>
           </div>
         </div>
 
         <div class="media-panel" id="videos">
           <h3>Vidéos YouTube</h3>
-          <p class="note">Choisissez votre application, ou dites ce que vous voulez apprendre : on vous propose la bonne vidéo.</p>
-          <div id="vidChips" class="v-chips"></div>
-          <form id="vidFinderForm" class="f-row" autocomplete="off">
-            <input id="vidQ" type="search" placeholder="Ex : comment faire une facture ?" aria-label="Que voulez-vous apprendre ?" />
-            <button class="f-go" type="submit">Trouver</button>
-          </form>
+          <p class="note">Regardez la présentation en vidéo. Pour apprendre à utiliser une rubrique pas à pas, utilisez l'assistant « Résolution des problèmes » ci-dessous.</p>
           <div id="vidOut" aria-live="polite">
             <a class="video-feature" href="https://youtu.be/dmZfVTgOIII?si=nuHl4gg4GmzaH5Fi" target="_blank" rel="noopener noreferrer">Gestion scolaire (SSL) — Voir sur YouTube</a>
           </div>
@@ -1152,27 +1170,21 @@
     <!-- RÉSOLUTION DES PROBLÈMES -->
     <section id="aide" class="bloc" aria-label="Résolution des problèmes">
       <div class="section-header">
-        <h2>🛠 Résolution des problèmes</h2>
-        <p>Posez votre question avec vos mots. La solution est cherchée dans les guides de nos applications et vous est présentée pas à pas, avec une <strong>fiche PDF</strong> à télécharger, à enregistrer sur votre appareil ou à partager.</p>
+        <h2>🛠 Assistant : posez votre question</h2>
+        <p>Posez votre question avec vos mots : l\'assistant retrouve la partie concernée dans le guide de l\'application et vous l\'explique <strong>comme à un débutant</strong>, étape par étape, avec des exemples chiffrés. Aucune connexion nécessaire.</p>
       </div>
       <div class="aide-box">
         <div class="aide-lead">
-          <div><b>1. Décrivez</b>Écrivez ou dictez votre problème.</div>
-          <div><b>2. Lisez</b>La solution pas à pas et la page du guide.</div>
-          <div><b>3. Gardez</b>PDF téléchargeable, enregistré ou partagé.</div>
+          <div><b>1. Demandez</b>Écrivez ou dictez votre question, comme à un formateur.</div>
+          <div><b>2. Lisez</b>Réponse détaillée, pas à pas, avec une simulation chiffrée.</div>
+          <div><b>3. Gardez</b>PDF de la partie, impression, WhatsApp, fiche enregistrée.</div>
         </div>
         <form id="aideForm" autocomplete="off">
           <div class="f-row">
-            <select id="aideApp" aria-label="Application concernée">
-              <option value="all">Toutes les applications</option>
-              <option value="scolaire">🎓 Scolaire</option>
-              <option value="forage">💧 Forage</option>
-              <option value="sante">🏥 Santé</option>
-              <option value="commerce">🛒 Commerce</option>
-            </select>
-            <textarea id="aideQ" rows="2" placeholder="Ex : mon bulletin affiche #N/A — ou : le code d'activation est refusé" aria-label="Votre problème"></textarea>
+            <select id="aideApp" aria-label="Application concernée"></select>
+            <textarea id="aideQ" rows="2" placeholder="Ex : comment gérer la partie Examen blanc dans Moyen Secondaire ? — ou : comment encaisser une cotisation ?" aria-label="Votre problème"></textarea>
             <button type="button" id="aideMic" class="f-mic" aria-label="Dicter ma question" title="Dicter ma question">🎤</button>
-            <button class="f-go" type="submit">Trouver la solution</button>
+            <button class="f-go" type="submit">Obtenir la réponse</button>
           </div>
           <div class="aide-sugs">
             <small>Questions fréquentes :</small>
@@ -1189,7 +1201,7 @@
       </div>
 
       <div class="aide-saved">
-        <h3>💾 Mes solutions enregistrées</h3>
+        <h3>💾 Mes fiches enregistrées</h3>
         <p class="note" style="color:var(--doux);font-size:.9rem;margin-bottom:.6rem">Elles restent sur cet appareil, même sans Internet. Pour les passer à un autre téléphone ou ordinateur : exportez, envoyez le fichier (WhatsApp, e-mail, clé USB), puis importez-le.</p>
         <div id="aideSaved"></div>
         <div class="a-acts">
@@ -1338,7 +1350,7 @@
       if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('show');
     });
   </script>
-  <script src="assets/kb.js"></script>
-  <script src="assets/aide.js"></script>
+  <script src="assets/guides-data.js"></script>
+  <script src="assets/guides.js"></script>
 </body>
 </html>
