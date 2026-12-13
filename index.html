@@ -573,6 +573,18 @@
     .ac-dl a{text-align:center;text-decoration:none;font-weight:700;padding:.8rem;border-radius:12px;border:2px solid #1456c7;color:#1456c7}
     .ac-dl a.ac-main{background:#1456c7;color:#fff}
     .ac-dl a.ac-wa{background:#15803d;border-color:#15803d;color:#fff}
+    /* ajustements téléphone */
+    .ac-banner{max-width:640px;margin:0 auto;padding-bottom:.8rem}
+    .ac-banner img{height:auto;aspect-ratio:2/1;object-position:50% 0;-webkit-mask-image:linear-gradient(#000 92%,transparent);mask-image:linear-gradient(#000 92%,transparent)}
+    .ac-banner h1{font-size:clamp(1rem,4.7vw,1.7rem);padding:.45rem .6rem}
+    .ac-banner p{font-size:.82rem;padding:.35rem .9rem}
+    .ac-q{margin:.8rem 0 .55rem}
+    .ac-grid{gap:.65rem}
+    .ac-tile{flex-basis:calc(50% - .33rem);padding:.75rem .45rem;gap:.15rem}
+    .ac-tile svg{width:40px;height:40px}
+    @media(min-width:900px){.ac-tile{flex-basis:calc(20% - .55rem)}}
+    .aide-fab{transition:opacity .2s}
+    .aide-fab.ac-cache{opacity:0;visibility:hidden}
   </style>
 </head>
 <body>
@@ -618,7 +630,7 @@
     <div class="ac-banner">
       <img src="images/photo-ssl.jpg" alt="Samba Sy, SAMBA SY LOGICIELS" onerror="this.onerror=function(){this.hidden=true};this.src='photo-ssl.jpg'">
       <h1>Logiciels de gestion au Sénégal</h1>
-      <p>La rénovation digitale : des solutions simples, fiables et adaptées à chaque secteur</p>
+      <p>Des solutions simples, fiables et adaptées à chaque secteur</p>
     </div>
     <h2 class="ac-q">Touchez votre activité</h2>
     <div class="ac-grid"><a class="ac-tile" href="#app-scolaire" data-app="scolaire" style="--c:#3b78e7;--f:#fff"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M24 8 2 18l22 10 18-8v12h4V18zM11 27v8c7 7 19 7 26 0v-8L24 33z"/></svg><b>Scolaire</b><span>Notes, bulletins, élèves, paiements</span></a><a class="ac-tile" href="#app-associative" data-app="association" style="--c:#55c86a;--f:#06245c"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><circle cx="15" cy="13" r="7"/><circle cx="33" cy="13" r="7"/><path d="M3 40c0-22 24-22 24 0zm26 0c0-8-2-13-6-17 9-6 22-1 22 17z"/></svg><b>Association</b><span>Membres, cotisations, prêts, réunions</span></a><a class="ac-tile" href="#app-sanitaire" data-app="sante" style="--c:#9cc4fa;--f:#06245c"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path fill="#1f62d0" d="M24 43C-8 23 7 0 24 12 41 0 56 23 24 43z"/><path fill="#fff" d="M21 15h6v7h7v6h-7v7h-6v-7h-7v-6h7z"/></svg><b>Santé</b><span>Tickets, pharmacie, stocks, bilans</span></a><a class="ac-tile" href="#app-commerciale" data-app="commerce" style="--c:#ffc043;--f:#06245c"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path fill="#fff" d="M3 6h9l2 6h31l-6 19H17l1 4h21v4H14L8 10H3z"/><circle fill="#fff" cx="18" cy="43" r="4"/><circle fill="#fff" cx="36" cy="43" r="4"/></svg><b>Commerce</b><span>Ventes, stock, factures, clients</span></a><a class="ac-tile" href="#app-forage" data-app="forage" style="--c:#083b8c;--f:#fff"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><g fill="#ffc914"><path d="M9 5h24q8 0 8 8v17h-6V13q0-2-2-2H19v5h-4v-5H9zM17 19s9 10 9 15a9 8 0 0 1-18 0c0-5 9-15 9-15z"/></g><path fill="none" stroke="#ffc914" stroke-width="3" d="M4 45q5-4 10 0t10 0t10 0t10 0"/></svg><b>Forage</b><span>Abonnés, factures d’eau, coupures, caisse</span></a></div>
@@ -1700,6 +1712,14 @@
     act.appendChild(b1); act.appendChild(b2); act.appendChild(a3);
     li.appendChild(t); li.appendChild(act); list.appendChild(li);
   });
+})();
+</script>
+<script>
+/* le bouton d'aide flottant n'apparaît qu'après l'accueil, pour ne pas cacher les panneaux */
+(function(){
+  var f=document.querySelector('.aide-fab'),a=document.getElementById('accueil');
+  if(!f||!a||!window.IntersectionObserver) return;
+  new IntersectionObserver(function(e){f.classList.toggle('ac-cache',e[0].isIntersecting);}).observe(a);
 })();
 </script>
 </body>
