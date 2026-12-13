@@ -541,6 +541,38 @@
     #aideToast { position: fixed; left: 50%; bottom: 5rem; transform: translate(-50%, 20px); max-width: min(92vw, 520px); background: var(--nuit); color: #fff; padding: .8rem 1.1rem; border-radius: 14px; opacity: 0; pointer-events: none; transition: .25s; z-index: 2000; font-size: .92rem; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
     #aideToast.show { opacity: 1; transform: translate(-50%, 0); }
     @media print { .aide-fab, #aideToast { display: none; } }
+
+    /* ───────── ACCUEIL PAR ACTIVITÉ ───────── */
+    .ac{max-width:1100px;margin:0 auto;padding:1rem}
+    .ac-banner{background:linear-gradient(140deg,#06245c,#1456c7 60%,#0a2f78);color:#fff;border:3px solid #ffc914;border-radius:26px;overflow:hidden;text-align:center;padding-bottom:1rem;box-shadow:0 14px 30px rgba(6,36,92,.28)}
+    .ac-banner img{display:block;width:100%;height:clamp(190px,52vw,340px);object-fit:cover;object-position:50% 18%;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+    .ac-banner h1{font-size:clamp(1.25rem,5.6vw,2.3rem);line-height:1.2;text-transform:uppercase;padding:.6rem .8rem}
+    .ac-banner p{display:inline-block;background:#ffc914;color:#06245c;font-weight:700;border-radius:99px;margin:0 .8rem;padding:.45rem 1.1rem;font-size:.92rem;line-height:1.35}
+    .ac-q{text-align:center;color:#06245c;font-size:1.15rem;margin:1.2rem 0 .7rem}
+    .ac-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem}
+    .ac-tile{flex:0 0 calc(50% - .4rem);display:flex;flex-direction:column;align-items:center;text-align:center;gap:.3rem;padding:1.1rem .6rem;border-radius:20px;background:var(--c);color:var(--f);text-decoration:none;box-shadow:0 8px 18px rgba(6,36,92,.2),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .12s}
+    .ac-tile:active{transform:scale(.96)}
+    .ac-tile svg{width:52px;height:52px;color:#fff}
+    .ac-tile b{font-size:clamp(1.05rem,5vw,1.45rem);text-transform:uppercase;line-height:1.2}
+    .ac-tile span{font-size:.8rem;font-weight:600;line-height:1.35}
+    @media(min-width:900px){.ac-tile{flex-basis:calc(20% - .65rem)}}
+    .ac-cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.1rem}
+    .ac-cta a{flex:1 1 210px;text-align:center;text-decoration:none;font-weight:800;padding:.95rem;border-radius:14px}
+    .ac-demo{background:#ffc914;color:#06245c}
+    .ac-call{background:#06245c;color:#ffc914;border:2px solid #ffc914}
+    .ac-help{display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem .8rem;margin-top:.8rem;background:#fff3bf;color:#06245c;text-decoration:none;border-radius:14px;padding:.7rem;text-align:center;font-size:.86rem}
+    .ac-sheet{border:0;margin:auto auto 0;width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:24px 24px 0 0;padding:1.1rem 1.1rem calc(1.2rem + env(safe-area-inset-bottom,0px));background:#fff;color:#172033}
+    @media(min-width:700px){.ac-sheet{margin:auto;border-radius:24px}}
+    .ac-sheet::backdrop{background:rgba(4,20,52,.65)}
+    .ac-head{display:flex;justify-content:space-between;align-items:center;color:#06245c}
+    .ac-head button{width:44px;height:44px;border:0;border-radius:50%;background:#e8f0fe;font-size:1.1rem;cursor:pointer}
+    .ac-sheet ul{list-style:none;margin:.6rem 0 1rem}
+    .ac-sheet li a{display:flex;justify-content:space-between;gap:.6rem;padding:.8rem .2rem;border-bottom:1px solid #dde4ef;text-decoration:none;font-weight:600}
+    .ac-sheet li a::after{content:"›";color:#1456c7;font-size:1.3rem;line-height:1}
+    .ac-dl{display:grid;gap:.55rem}
+    .ac-dl a{text-align:center;text-decoration:none;font-weight:700;padding:.8rem;border-radius:12px;border:2px solid #1456c7;color:#1456c7}
+    .ac-dl a.ac-main{background:#1456c7;color:#fff}
+    .ac-dl a.ac-wa{background:#15803d;border-color:#15803d;color:#fff}
   </style>
 </head>
 <body>
@@ -582,43 +614,47 @@
   </header>
 
   <!-- ACCUEIL -->
-  <section id="accueil" class="hero">
-    <div class="hero-inner">
-      <div class="hero-photo">
-        <div class="photo-frame">
-          <img src="images/photo-ssl.jpg" alt="Samba Sy — SAMBA SY LOGICIELS (SSL), La Rénovation Digitale" />
-        </div>
-      </div>
-
-      <div class="hero-text">
-        <h1>Simplifiez votre gestion avec SAMBA SY LOGICIELS</h1>
-        <div class="slogan">La rénovation digitale</div>
-        <p class="lead">
-          Des applications simples, pratiques et fiables pour gérer votre école, votre structure de santé, votre commerce, votre forage ou votre association.
-        </p>
-
-        <ul class="hero-points">
-          <li>💻 Pour ordinateur Windows</li>
-          <li>📱 Pour téléphone et tablette Android</li>
-          <li>📶 Utilisable sans connexion Internet</li>
-        </ul>
-
-        <div class="hero-buttons">
-          <a href="#demos" class="btn btn-big btn-primary">⬇ Télécharger une application</a>
-          <a href="#guide" class="btn btn-big btn-guide">📕 Guides d'utilisation (PDF)</a>
-          <a href="#aide" class="btn btn-big btn-outline">🛠 Résoudre un problème</a>
-          <a href="#guide-installation" class="btn btn-big btn-outline" onclick="openInstallGuide()">📘 Comment installer ?</a>
-        </div>
-      </div>
+  <section id="accueil" class="ac">
+    <div class="ac-banner">
+      <img src="images/photo-ssl.jpg" alt="Samba Sy, SAMBA SY LOGICIELS" onerror="this.onerror=function(){this.hidden=true};this.src='photo-ssl.jpg'">
+      <h1>Logiciels de gestion au Sénégal</h1>
+      <p>La rénovation digitale : des solutions simples, fiables et adaptées à chaque secteur</p>
     </div>
-
-    <div class="hero-stats">
-      <div class="stat"><span class="ico" aria-hidden="true">🧩</span><div><strong>6 solutions professionnelles</strong><span>pour chaque domaine d'activité</span></div></div>
-      <div class="stat"><span class="ico" aria-hidden="true">💻</span><div><strong>PC et Android</strong><span>sur tous vos appareils</span></div></div>
-      <div class="stat"><span class="ico" aria-hidden="true">📶</span><div><strong>Fonctionne hors ligne</strong><span>vos données restent chez vous</span></div></div>
-      <div class="stat"><span class="ico" aria-hidden="true">📞</span><div><strong>Support disponible</strong><span>par téléphone et e-mail</span></div></div>
+    <h2 class="ac-q">Touchez votre activité</h2>
+    <div class="ac-grid"><a class="ac-tile" href="#app-scolaire" data-app="scolaire" style="--c:#3b78e7;--f:#fff"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M24 8 2 18l22 10 18-8v12h4V18zM11 27v8c7 7 19 7 26 0v-8L24 33z"/></svg><b>Scolaire</b><span>Notes, bulletins, élèves, paiements</span></a><a class="ac-tile" href="#app-associative" data-app="association" style="--c:#55c86a;--f:#06245c"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><circle cx="15" cy="13" r="7"/><circle cx="33" cy="13" r="7"/><path d="M3 40c0-22 24-22 24 0zm26 0c0-8-2-13-6-17 9-6 22-1 22 17z"/></svg><b>Association</b><span>Membres, cotisations, prêts, réunions</span></a><a class="ac-tile" href="#app-sanitaire" data-app="sante" style="--c:#9cc4fa;--f:#06245c"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path fill="#1f62d0" d="M24 43C-8 23 7 0 24 12 41 0 56 23 24 43z"/><path fill="#fff" d="M21 15h6v7h7v6h-7v7h-6v-7h-7v-6h7z"/></svg><b>Santé</b><span>Tickets, pharmacie, stocks, bilans</span></a><a class="ac-tile" href="#app-commerciale" data-app="commerce" style="--c:#ffc043;--f:#06245c"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path fill="#fff" d="M3 6h9l2 6h31l-6 19H17l1 4h21v4H14L8 10H3z"/><circle fill="#fff" cx="18" cy="43" r="4"/><circle fill="#fff" cx="36" cy="43" r="4"/></svg><b>Commerce</b><span>Ventes, stock, factures, clients</span></a><a class="ac-tile" href="#app-forage" data-app="forage" style="--c:#083b8c;--f:#fff"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><g fill="#ffc914"><path d="M9 5h24q8 0 8 8v17h-6V13q0-2-2-2H19v5h-4v-5H9zM17 19s9 10 9 15a9 8 0 0 1-18 0c0-5 9-15 9-15z"/></g><path fill="none" stroke="#ffc914" stroke-width="3" d="M4 45q5-4 10 0t10 0t10 0t10 0"/></svg><b>Forage</b><span>Abonnés, factures d’eau, coupures, caisse</span></a></div>
+    <div class="ac-cta">
+      <a class="ac-demo" href="https://wa.me/221775731248?text=Bonjour%20SSL%2C%20je%20souhaite%20une%20d%C3%A9mo%20gratuite." target="_blank" rel="noopener">Demander une démo gratuite</a>
+      <a class="ac-call" href="#contact">📞 Contactez-nous</a>
     </div>
+    <a class="ac-help" href="#aide"><b>🛠 Besoin d’aide ?</b><span>Support local 7j/7, installation et formation partout au Sénégal</span></a>
+    <dialog id="acSheet" class="ac-sheet" aria-labelledby="acTitle">
+      <div class="ac-head"><h2 id="acTitle"></h2><button type="button" id="acClose" aria-label="Fermer">✕</button></div>
+      <p>Que voulez-vous faire ? Touchez une ligne pour voir comment.</p>
+      <ul id="acTasks"></ul>
+      <div id="acDl" class="ac-dl"></div>
+    </dialog>
   </section>
+  <script>
+  (function(){
+    var A={"scolaire": {"n": "Scolaire", "apk": "https://github.com/SAMBASY-LOGICIELS/SSL-MISES-A-JOUR-APPL-SCOLAIRE/releases/download/v4.4/APPLICATION.SCOLAIRE.apk", "exe": "https://github.com/SAMBASY-LOGICIELS/SSL-MISES-A-JOUR-APPL-SCOLAIRE/releases/download/v4.4/APPLICATION.SCOLAIRE.exe", "x32": "https://github.com/SAMBASY-LOGICIELS/SSL-MISES-A-JOUR-APPL-SCOLAIRE/releases/download/v4.4/APPLICATION.SCOLAIRE_32.BITS.exe", "guide": "Guide_utilisateur_Scolaire.pdf", "t": [["Saisir les notes et sortir les bulletins", "scolaire-elementaire-compo.pdf"], ["Encaisser les inscriptions et mensualités", "scolaire-elementaire-finance.pdf"], ["Suivre les absences", "scolaire-elementaire-absence.pdf"], ["Organiser un examen blanc", "scolaire-elementaire-essai.pdf"], ["Imprimer certificats, cartes et registres", "scolaire-elementaire-outils.pdf"]]}, "association": {"n": "Association", "apk": "https://github.com/SAMBASY-LOGICIELS/SSL-MISES-A-JOUR-APPL-SCOLAIRE/releases/download/v4.4/APPLICATION.ASSOCIATION.apk", "exe": "https://github.com/SAMBASY-LOGICIELS/SSL-MISES-A-JOUR-APPL-SCOLAIRE/releases/download/v4.4/APPLICATION.ASSOCIATION.exe", "guide": "Guide_utilisateur_Association.pdf", "t": [["Inscrire les membres et le bureau", "association-tout-membres.pdf"], ["Encaisser les cotisations et suivre les prêts", "association-tout-finance.pdf"], ["Préparer réunions et procès-verbaux", "association-tout-activites.pdf"], ["Sauvegarder les données", "association-tout-sauvegarde.pdf"]]}, "sante": {"n": "Santé", "apk": "https://github.com/SAMBASY-LOGICIELS/SSL-MISES-A-JOUR-APPL-SCOLAIRE/releases/download/v4.4/APPLICATION.SANTE.apk", "exe": "https://github.com/SAMBASY-LOGICIELS/SSL-MISES-A-JOUR-APPL-SCOLAIRE/releases/download/v4.4/APPLICATION.SANTE.exe", "guide": "Guide_utilisateur_SanteGest_Pro.pdf", "t": [["Délivrer un ticket de consultation", "sante-tout-tickets.pdf"], ["Vendre des médicaments", "sante-tout-ventes.pdf"], ["Surveiller le stock de la pharmacie", "sante-tout-depot.pdf"], ["Noter les dépenses", "sante-tout-depenses.pdf"], ["Sortir les bilans", "sante-tout-bilans.pdf"]]}, "commerce": {"n": "Commerce", "apk": "https://github.com/SAMBASY-LOGICIELS/SSL-MISES-A-JOUR-APPL-SCOLAIRE/releases/download/v4.4/COMMERCE.PRO.apk", "exe": "https://github.com/SAMBASY-LOGICIELS/SSL-MISES-A-JOUR-APPL-SCOLAIRE/releases/download/v4.4/APPLICATION.COMMERCE.exe", "guide": "Guide_utilisateur_CommercePro.pdf", "t": [["Vendre et imprimer la facture", "commerce-tout-caisse.pdf"], ["Gérer les articles et le stock", "commerce-tout-catalogue.pdf"], ["Suivre les dettes des clients", "commerce-tout-clients.pdf"], ["Noter les dépenses", "commerce-tout-depenses.pdf"], ["Retrouver une ancienne facture", "commerce-tout-historique.pdf"]]}, "forage": {"n": "Forage", "apk": "https://github.com/SAMBASY-LOGICIELS/SSL-MISES-A-JOUR-APPL-SCOLAIRE/releases/download/v4.4/FORAGE.apk", "exe": "https://github.com/SAMBASY-LOGICIELS/SSL-MISES-A-JOUR-APPL-SCOLAIRE/releases/download/v4.4/APPLICATION.FORAGE.exe", "guide": "Guide_utilisateur_Forage.pdf", "t": [["Saisir les abonnés et les index", "forage-tout-clients.pdf"], ["Imprimer les factures d’eau", "forage-tout-factures.pdf"], ["Éditer un bon de coupure", "forage-tout-coupure.pdf"], ["Payer le personnel", "forage-tout-personnel.pdf"], ["Contrôler la caisse", "forage-tout-finance.pdf"]]}};
+    var d=document.getElementById('acSheet');
+    if(!d.showModal) return;
+    function link(box,text,href,cls){var a=document.createElement('a');a.textContent=text;a.href=href;if(cls)a.className=cls;a.target='_blank';a.rel='noopener';box.appendChild(a);return a;}
+    document.querySelectorAll('.ac-tile').forEach(function(t){t.addEventListener('click',function(e){
+      e.preventDefault();var a=A[t.dataset.app],ul=document.getElementById('acTasks'),dl=document.getElementById('acDl');
+      document.getElementById('acTitle').textContent=a.n;ul.textContent='';dl.textContent='';
+      a.t.forEach(function(x){var li=document.createElement('li');link(li,x[0],x[1]);ul.appendChild(li);});
+      link(dl,'📱 Télécharger pour Android',a.apk,'ac-main');
+      link(dl,'💻 Windows'+(a.x32?' 64 bits':''),a.exe);
+      if(a.x32)link(dl,'💻 Windows 32 bits',a.x32);
+      link(dl,'📕 Guide complet',a.guide);
+      link(dl,'Demander une démo sur WhatsApp','https://wa.me/221775731248?text='+encodeURIComponent('Bonjour SSL, je souhaite une démo : '+a.n),'ac-wa');
+      d.showModal();d.scrollTop=0;
+    });});
+    document.getElementById('acClose').onclick=function(){d.close();};
+    d.addEventListener('click',function(e){if(e.target===d)d.close();});
+  })();
+  </script>
 
 <main>
     <!-- FONCTIONNALITÉS EN UN COUP D'ŒIL -->
