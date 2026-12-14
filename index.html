@@ -586,6 +586,17 @@
     .aide-fab{transition:opacity .2s}
     .aide-fab.ac-cache{opacity:0;visibility:hidden}
       a.v-dl{text-decoration:none;display:inline-block}
+    /* vidéos sur téléphone */
+    .media-grid > *, .media-panel, .vid-player{min-width:0}
+    @media(max-width:900px){.media-grid{grid-template-columns:minmax(0,1fr)}.media-panel{padding:1rem .75rem}}
+    .vid-ecran{margin:0;border:0;padding:0;width:100%;max-width:100%;height:100vh;height:100dvh;max-height:100%;background:#000;color:#fff;overflow:hidden}
+    .vid-ecran[open]{display:flex;flex-direction:column}
+    .vid-barre{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.5rem .75rem}
+    .vid-barre button{font:inherit;font-weight:700;border:0;border-radius:99px;padding:.55rem .9rem;background:#ffc914;color:#06245c}
+    .vid-zone{flex:1;position:relative;overflow:hidden;min-height:0}
+    .vid-zone iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0}
+    .vid-ecran p{font-size:.8rem;text-align:center;padding:.5rem}
+    .vid-ecran p a{color:#ffc914;display:block}
   </style>
 </head>
 <body>
@@ -1670,14 +1681,37 @@
   ];
   var list = document.getElementById('vidList'), player = document.getElementById('vidPlayer');
   if (!list || !player) return;
+  var ecran = document.createElement('dialog'); ecran.className = 'vid-ecran';
+  ecran.innerHTML = '<div class="vid-barre"><b></b><button type="button">✕ Fermer</button></div><div class="vid-zone"></div><p>Tournez le téléphone pour agrandir. <a target="_blank" rel="noopener">La vidéo ne s’affiche pas ? Ouvrez-la ici</a></p>';
+  document.body.appendChild(ecran);
+  var titre = ecran.querySelector('b'), zone = ecran.querySelector('.vid-zone'), ouvrir = ecran.querySelector('a');
+  ecran.querySelector('button').onclick = function(){ ecran.close(); };
+  ecran.addEventListener('close', function(){ zone.textContent = ''; });
+  /* le lecteur est dessiné sur 640 px puis réduit à la largeur de l'écran : rien ne dépasse */
+  function ajuster(){
+    var f = zone.firstChild; if (!f) return;
+    var k = Math.min(1, zone.clientWidth / 640);
+    f.style.width = (zone.clientWidth / k) + 'px';
+    f.style.height = (zone.clientHeight / k) + 'px';
+    f.style.transform = 'scale(' + k + ')';
+  }
+  window.addEventListener('resize', ajuster);
   function voir(i){
     var v = V[i];
     Array.prototype.forEach.call(list.children, function(li, k){ li.classList.toggle('actif', k === i); });
     var f = document.createElement('iframe');
     f.src = v.d ? 'https://drive.google.com/file/d/' + v.d + '/preview' : 'https://www.youtube-nocookie.com/embed/' + v.yt + '?rel=0&autoplay=1';
     f.title = v.t; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
-    player.textContent = ''; player.appendChild(f);
-    player.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (window.matchMedia('(max-width: 900px), (max-height: 500px)').matches && ecran.showModal) {
+      player.querySelectorAll('iframe').forEach(function(x){ x.remove(); });
+      titre.textContent = v.t;
+      ouvrir.href = v.d ? 'https://drive.google.com/file/d/' + v.d + '/view' : 'https://youtu.be/' + v.yt;
+      zone.textContent = ''; zone.appendChild(f);
+      ecran.showModal(); ajuster();
+    } else {
+      player.textContent = ''; player.appendChild(f);
+      player.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
   }
   function lien(cls, texte, href){
     var a = document.createElement('a'); a.className = cls; a.textContent = texte; a.href = href;
