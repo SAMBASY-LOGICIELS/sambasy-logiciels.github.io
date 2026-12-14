@@ -585,6 +585,7 @@
     @media(min-width:900px){.ac-tile{flex-basis:calc(20% - .55rem)}}
     .aide-fab{transition:opacity .2s}
     .aide-fab.ac-cache{opacity:0;visibility:hidden}
+      a.v-dl{text-decoration:none;display:inline-block}
   </style>
 </head>
 <body>
@@ -1197,7 +1198,7 @@
             </div>
             <div class="liens-droite">
               <a class="pdf-link" href="Guide_utilisateur_Scolaire.pdf" download>📕 Guide d'utilisation (PDF)</a>
-              <a class="yt-link" href="#videos">▶ Vidéos YouTube (9 parties)</a>
+              <a class="yt-link" href="#videos">▶ Vidéos (9 parties)</a>
             </div>
           </div>
         </article>
@@ -1234,7 +1235,7 @@
               <a class="btn-dl-exe" href="https://github.com/SAMBASY-LOGICIELS/SSL-MISES-A-JOUR-APPL-SCOLAIRE/releases/download/v4.4/APPLICATION.SANTE.exe" target="_blank" rel="noopener noreferrer">💻 Windows (.exe)</a>
               <a class="btn-dl-apk" href="https://github.com/SAMBASY-LOGICIELS/SSL-MISES-A-JOUR-APPL-SCOLAIRE/releases/download/v4.4/APPLICATION.SANTE.apk" target="_blank" rel="noopener noreferrer">📱 Android (.apk)</a>
             </div>
-            <a class="yt-link" href="#videos">▶ Vidéo YouTube</a>
+            <a class="yt-link" href="#videos">▶ Vidéo</a>
           </div>
         </article>
 
@@ -1271,7 +1272,7 @@
               <a class="btn-dl-exe" href="https://github.com/SAMBASY-LOGICIELS/SSL-MISES-A-JOUR-APPL-SCOLAIRE/releases/download/v4.4/APPLICATION.FORAGE.exe" target="_blank" rel="noopener noreferrer">💻 Windows (.exe)</a>
               <a class="btn-dl-apk" href="https://github.com/SAMBASY-LOGICIELS/SSL-MISES-A-JOUR-APPL-SCOLAIRE/releases/download/v4.4/FORAGE.apk" target="_blank" rel="noopener noreferrer">📱 Android (.apk)</a>
             </div>
-            <a class="yt-link" href="#videos">▶ Vidéo YouTube</a>
+            <a class="yt-link" href="#videos">▶ Vidéo</a>
           </div>
         </article>
 
@@ -1307,7 +1308,7 @@
               <a class="btn-dl-exe" href="https://github.com/SAMBASY-LOGICIELS/SSL-MISES-A-JOUR-APPL-SCOLAIRE/releases/download/v4.4/APPLICATION.COMMERCE.exe" target="_blank" rel="noopener noreferrer">💻 Windows (.exe)</a>
               <a class="btn-dl-apk" href="https://github.com/SAMBASY-LOGICIELS/SSL-MISES-A-JOUR-APPL-SCOLAIRE/releases/download/v4.4/COMMERCE.PRO.apk" target="_blank" rel="noopener noreferrer">📱 Android (.apk)</a>
             </div>
-            <a class="yt-link" href="#videos">▶ Vidéo YouTube</a>
+            <a class="yt-link" href="#videos">▶ Vidéo</a>
           </div>
         </article>
 
@@ -1529,7 +1530,7 @@
         <h3>Liens rapides</h3>
         <a href="#guide">📕 Guides d'utilisation (PDF)</a>
         <a href="#aide">🛠 Résolution des problèmes</a>
-        <a href="#videos">▶ Vidéos YouTube de l'application scolaire</a>
+        <a href="#videos">▶ Vidéos de l'application scolaire</a>
         <a href="#demos">⬇️ Télécharger les applications</a>
       </nav>
     </div>
@@ -1651,65 +1652,49 @@
   <script src="guides-data.js"></script>
   <script src="guides.js"></script>
 <script id="videos-scolaire">
-/* Vidéos de l'application scolaire : visionner chaque partie et la télécharger */
+/* Vidéos de l'application scolaire (Google Drive).
+   Pour changer une vidéo : remplacer son identifiant « d » (la partie du lien située après /d/).
+   Astuce : dans Drive, « Gérer les versions » remplace la vidéo sans changer le lien. */
 (function(){
   'use strict';
-  /* Dossier des fichiers vidéo à télécharger. Par défaut : le dossier « videos » à côté de cette page.
-     Pour les héberger sur GitHub (releases), mettre l'adresse complète du dossier, terminée par « / ». */
-  var VID_BASE = 'videos/';
   var V = [
-    { id:'wk6_2AeucCU', t:'Présentation de l’application',          f:'01-presentation-application.mp4' },
-    { id:'oTTe8sI3o8w', t:'Paramètres, base élèves et enseignants', f:'02-parametres-base-eleves-enseignants.mp4' },
-    { id:'XGPptwDFvJ0', t:'Compositions et évaluations',            f:'03-compositions-evaluations.mp4' },
-    { id:'llPSOKOfuC4', t:'Essais écoles et CODEC',                 f:'04-essais-ecoles-codec.mp4' },
-    { id:'RJskJe-nM40', t:'Finance',                                f:'05-finance.mp4' },
-    { id:'azoUkW7RIRQ', t:'Absences élèves et enseignants',         f:'06-absences-eleves-enseignants.mp4' },
-    { id:'fcQFBpmpSnU', t:'Outils administratifs',                  f:'07-outils-administratifs.mp4' },
-    { id:'Cks_k8U2cqM', t:'Dépôts communs',                         f:'08-depots-communs.mp4' },
-    { id:'QY8-2Ur6spo', t:'Transfert PC et téléphone',              f:'09-transfert-pc-telephone.mp4' }
+    { t:'Présentation de l’application',          d:'1Vi7-cmBoSIwCKrEMVpa6eJeq5z0WXpN7' },
+    { t:'Paramètres élèves et maîtres',           d:'1MTYQaTECHF09kl1sqhLiSPEJ7R7FymjT' },
+    { t:'Évaluations et compositions',            d:'13-csBgHPO9HpRprwjwKuvsuKevpnCbdV' },
+    { t:'Essais',                                 d:'1EUP5G2B_Hio7WNpt6dmAWIC8KZ-6G-c9' },
+    { t:'Finance',                                d:'16tqZcgFwZD5WOlVRAB5sCnz6oWGTfwbS' },
+    { t:'Absences',                               d:'1We4YyQWeko_87_ooyG2iN9U4WkLO-gYU' },
+    { t:'Outils administratifs',                  d:'1CYoUbCy9OLM-NAjDXiTfyopOFAEVstfP' },
+    { t:'Dépôts',                                 d:'1B8K4r0faghmZh01gNciG-k3SmGQonW00' },
+    { t:'Transfert téléphone et PC',              d:'1OsOx6pSPve94wHux2vfxMUmptGUWbg8g' }
   ];
-  var list = document.getElementById('vidList'), player = document.getElementById('vidPlayer'), msg = document.getElementById('vidMsg');
+  var list = document.getElementById('vidList'), player = document.getElementById('vidPlayer');
   if (!list || !player) return;
-  function say(t){ if (msg) msg.textContent = t || ''; }
-  function url(v){ return VID_BASE + v.f; }
-  function sameOrigin(u){ try { return new URL(u, location.href).origin === location.origin; } catch (e) { return false; } }
-  function exists(u){
-    if (location.protocol === 'file:' || !sameOrigin(u)) return Promise.resolve(true);
-    var c = (typeof AbortController !== 'undefined') ? new AbortController() : null, tm = c ? setTimeout(function(){ c.abort(); }, 6000) : 0;
-    return fetch(u, { method: 'HEAD', signal: c ? c.signal : undefined }).then(function(r){ clearTimeout(tm); return r.ok; }).catch(function(){ clearTimeout(tm); return false; });
-  }
-  function mark(i){ Array.prototype.forEach.call(list.children, function(li, k){ li.classList.toggle('actif', k === i); }); }
   function voir(i){
-    var v = V[i]; mark(i); say('');
-    function yt(){
-      player.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + v.id + '?rel=0&autoplay=1" title="' + v.t.replace(/"/g, '') + '" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>';
-    }
-    /* si le fichier vidéo est présent sur le site, on le lit directement (plus fluide, utilisable hors connexion) */
-    exists(url(v)).then(function(ok){
-      if (ok && sameOrigin(url(v)) && location.protocol !== 'file:') {
-        player.innerHTML = '<video controls autoplay playsinline src="' + url(v) + '"></video>';
-        var vd = player.firstChild; vd.onerror = yt;
-      } else { yt(); }
-    });
+    var v = V[i];
+    Array.prototype.forEach.call(list.children, function(li, k){ li.classList.toggle('actif', k === i); });
+    var f = document.createElement('iframe');
+    f.src = v.d ? 'https://drive.google.com/file/d/' + v.d + '/preview' : 'https://www.youtube-nocookie.com/embed/' + v.yt + '?rel=0&autoplay=1';
+    f.title = v.t; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    player.textContent = ''; player.appendChild(f);
     player.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
-  function telecharger(i){
-    var v = V[i], u = url(v);
-    say('Vérification du fichier…');
-    exists(u).then(function(ok){
-      if (!ok) { say('La vidéo « ' + v.t + ' » n’est pas encore disponible en téléchargement sur ce site. Vous pouvez la regarder en ligne avec « ▶ Voir ».'); return; }
-      var a = document.createElement('a'); a.href = u; a.download = v.f; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
-      say('Téléchargement de « ' + v.t + ' » lancé. Le fichier sera dans le dossier Téléchargements de votre appareil.');
-    });
+  function lien(cls, texte, href){
+    var a = document.createElement('a'); a.className = cls; a.textContent = texte; a.href = href;
+    a.target = '_blank'; a.rel = 'noopener noreferrer'; return a;
   }
   V.forEach(function(v, i){
     var li = document.createElement('li');
     var t = document.createElement('span'); t.className = 'vt'; t.textContent = '🎬 ' + (i + 1) + '. ' + v.t;
     var act = document.createElement('span'); act.className = 'vid-act';
-    var b1 = document.createElement('button'); b1.type = 'button'; b1.className = 'v-voir'; b1.textContent = '▶ Voir'; b1.onclick = function(){ voir(i); };
-    var b2 = document.createElement('button'); b2.type = 'button'; b2.className = 'v-dl'; b2.textContent = '⬇ Télécharger'; b2.onclick = function(){ telecharger(i); };
-    var a3 = document.createElement('a'); a3.className = 'v-yt'; a3.href = 'https://youtu.be/' + v.id; a3.target = '_blank'; a3.rel = 'noopener noreferrer'; a3.textContent = 'YouTube ↗';
-    act.appendChild(b1); act.appendChild(b2); act.appendChild(a3);
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'v-voir'; b.textContent = '▶ Voir'; b.onclick = function(){ voir(i); };
+    act.appendChild(b);
+    if (v.d) {
+      act.appendChild(lien('v-dl', '⬇ Télécharger', 'https://drive.google.com/uc?export=download&id=' + v.d));
+      act.appendChild(lien('v-yt', 'Drive ↗', 'https://drive.google.com/file/d/' + v.d + '/view'));
+    } else {
+      act.appendChild(lien('v-yt', 'YouTube ↗', 'https://youtu.be/' + v.yt));
+    }
     li.appendChild(t); li.appendChild(act); list.appendChild(li);
   });
 })();
